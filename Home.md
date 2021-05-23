@@ -80,3 +80,32 @@ Welcome to the blackhack wiki!
 
 
 <p>在多个日志的显示页面，比如首页，分类页面等。打开时用户只能看到日志的标题，侧边栏也只显示标题。在网页右上角都有一个“展开页面”的按钮，点击后日志内容、侧边栏内容会展示出来。随后这个按钮会替换成“关闭页面”按钮，再次点击后网页会恢复到原来的状态。</p>
+
+
+
+<h3>侧边栏</h3>
+
+
+
+<p>WordPress默认的侧边栏工具这里不介绍。我们重点介绍一些利用插件和其他方式实现的功能。</p>
+
+
+
+<p>利用<strong>List category posts</strong>可以单独显示某一个分类日志列表，该设置位于wordpress后台小工具界面。这样做的目的是为了展示网站中那些制作精良的日志。同样是一个很蠢的方法，当用户需要特意展示某些日志链接在侧边栏的时候，本主题建议用户将这些日志标记某一个固定的自定义标签。然后利用插件在侧边栏统一展示。</p>
+
+
+
+<p>利用<strong>ProfilePress</strong>显示侧边栏用户登录窗口，该设置位于wordpress后台小工具界面。这样做的目的是为了为用户提供一个方便的登录入口。我们对它进行了CSS修饰，位于css/LWA_plugin_style.css</p>
+
+
+
+<p>利用<strong>Redonleft Player</strong>显示播放器内容，播放器位于屏幕左下角，该播放器利用<strong>MetingJS</strong>进行音频播放。我们对它进行了CSS修饰，位于css/aplayer.css
+利用<strong>Redonleft_copyright</strong>显示网站的版权信息，同时兼容一些图标链接显示，图标利用<strong>Font-Awesome</strong>。
+以上内容已代码形式写进sidebar.php
+具体操作方法请参照：
+https://github.com/alucardwind/blackhack/wiki/%E6%8F%92%E4%BB%B6%E4%BD%BF%E7%94%A8</p>
+
+
+
+<p>利用<strong>libweibo</strong>显示某个用户的微博内容，该内容已代码形式写进weibo.php，并引入sidebar.php。微博外联展示功能通过微博API实现，而微博API需要用户自行前往<a href="https://open.weibo.com/">https://open.weibo.com/</a>&nbsp;申请权限，本主题并不提供相关权限。<br>如果不想使用此功能，请打开主目录下sidebar.php，查找24行并删除下方语句：<br>get_weibo();<br>如已经申请好相关权限，请参照下方链接安装并操作<br><a href="https://github.com/xiaosier/libweibo">https://github.com/xiaosier/libweibo</a><br>在weibo.php中修改34行，填入你的权限代码<br>$c = new SaeTClientV2( &#8221;, &#8221;, &#8221; );<br>我们对它进行了CSS修饰，位于css/weibo.css</p>
+
