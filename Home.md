@@ -71,6 +71,30 @@ Welcome to the blackhack wiki!
 
 
 
+<h3>页面分类</h3>
+
+
+
+<p>基于wordpress特性，整个网站的页面分为两类，一类是多日志显示页面，包括index.php，archive.php。另一类是单文章显示页面，包括single.php，page.php。这两类页面分别使用两种视觉设计。</p>
+
+
+
+<p>在footer.php中，会自动检测用户所打开的网页属于哪一类，从而调用不同的JS。单文章调用s_content_function.js，多日志显示调用m_content_function.js。</p>
+
+
+
+<h3>JavaSript</h3>
+
+
+
+<p>wordpress是一个主要基于PHP的网站架构，但在实际使用中或多或少还是需要JavaScript辅助，主要是涉及到用户端的一些信息，比如浏览器的宽度等等。本网站在2.0版本开始，为了减少网站的体积和加载量，很多网页中的图片是利用canvas绘制。除此以外，日志中的各种媒体和格式效果，如code格式、图片样式等都会经过JS修饰。网站中的大部分JS功能都在blackHackFunction.js中，以function的形式存放。并在网页各处进行调用。</p>
+
+
+
+<p>s_content_function.js和m_content_function.js的用处上面已经提到，其中大部分内容也是在调用blackHackFunction.js中的function。wp_admin_function.js是用于网站后台的内容改写。</p>
+
+
+
 <h3>展开页面</h3>
 
 
@@ -107,5 +131,24 @@ https://github.com/alucardwind/blackhack/wiki/%E6%8F%92%E4%BB%B6%E4%BD%BF%E7%94%
 
 
 
-<p>利用<strong>libweibo</strong>显示某个用户的微博内容，该内容已代码形式写进weibo.php，并引入sidebar.php。微博外联展示功能通过微博API实现，而微博API需要用户自行前往<a href="https://open.weibo.com/">https://open.weibo.com/</a>&nbsp;申请权限，本主题并不提供相关权限。<br>如果不想使用此功能，请打开主目录下sidebar.php，查找24行并删除下方语句：<br>get_weibo();<br>如已经申请好相关权限，请参照下方链接安装并操作<br><a href="https://github.com/xiaosier/libweibo">https://github.com/xiaosier/libweibo</a><br>在weibo.php中修改34行，填入你的权限代码<br>$c = new SaeTClientV2( &#8221;, &#8221;, &#8221; );<br>我们对它进行了CSS修饰，位于css/weibo.css</p>
+<p>利用<strong>libweibo</strong>显示某个用户的微博内容，该内容已代码形式写进weibo.php，并引入sidebar.php。微博外联展示功能通过微博API实现，而微博API需要用户自行前往<a href="https://open.weibo.com/">https://open.weibo.com/</a> 申请权限，本主题并不提供相关权限。<br>如果不想使用此功能，请打开主目录下sidebar.php，查找24行并删除下方语句：<br>get_weibo();<br>如已经申请好相关权限，请参照下方链接安装并操作<br><a href="https://github.com/xiaosier/libweibo">https://github.com/xiaosier/libweibo</a><br>在weibo.php中修改34行，填入你的权限代码<br>$c = new SaeTClientV2( &#8221;, &#8221;, &#8221; );<br>我们对它进行了CSS修饰，位于css/weibo.css</p>
 
+
+
+<h3>动画特效</h3>
+
+
+
+<p>网站所有特效全部基于jQuery和jQuery-ui。</p>
+
+
+
+<p>在网站首页打开后，会出现全屏JS网站开启动画，时间较长。用户可以通过点击回车键、空格键和ESC键中断并关闭动画。此后所有网站内的首页链接都会添加form_site=1参数，带有该参数的链接不再会显示网站开启动画。</p>
+
+
+
+<p>首页中的“展开页面”按钮功能上面有介绍，在展开和关闭页面的过程中均有动画展示。</p>
+
+
+
+<p>多日志显示页面会出现日志随机位移的动画特效，我特意设置了该动画中移动的距离和速度防止造成用户眼花。</p>
