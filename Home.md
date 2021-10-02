@@ -146,8 +146,8 @@ https://github.com/alucardwind/blackhack/wiki/%E6%8F%92%E4%BB%B6%E4%BD%BF%E7%94%
 <p>在网站首页打开后，会出现全屏JS网站开启动画，时间较长。用户可以通过点击回车键 或者 空格键 或者 ESC键中断并关闭动画。</p>
 <p>考虑到在网站内每次点击页面都会展示开启动画让用户体验下降，我是用来两种方案进行处理。</p>
 <p>1. 进入网站后首页链接都会添加form_site=1参数，带有该参数的链接不再会显示网站开启动画。</p>
-<p>2. 利用cookies处理这个问题，</p>
-
+<p>2. 利用cookies处理这个问题。</p>
+<p>如果你完全不喜欢这个动画，请删除index.php内第七行的require_once 'cover.php';</p>
 
 
 
